@@ -1,0 +1,5 @@
+<div class="photo-slot" [style.height]="height" [style.borderRadius]="borderRadius">
+  <div class="ph-lbl" *ngIf="!imageUrl">{{ label }}</div>
+  <img *ngIf="imageUrl" [src]="imageUrl" alt="Uploaded photo">
+  <input type="file" accept="image/*" (change)="onFileSelected($event)">
+</div>

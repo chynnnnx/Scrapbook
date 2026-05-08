@@ -1,0 +1,40 @@
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.page-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wash {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 60% 40% 50% 60%;
+  filter: blur(30px);
+
+  &.wash-rose {
+    background: rgba(232, 160, 180, 0.12);
+  }
+
+  &.wash-gold {
+    background: rgba(212, 169, 106, 0.1);
+  }
+}
+@media (max-width: 580px) {
+  .letter-grid {
+    grid-template-columns: 1fr !important;
+    overflow-y: auto !important;
+    max-height: 100% !important;
+  }
+
+  :host {
+    overflow-y: auto !important;
+  }
+}

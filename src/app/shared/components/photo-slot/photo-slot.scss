@@ -1,0 +1,27 @@
+@use '../../styles/variables';
+@use '../../styles/mixins';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.photo-slot {
+  @include photo-slot-base;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.ph-lbl {
+  font-family: 'Dancing Script', cursive;
+  font-size: 13px;
+  color: var(--rose-deep);
+  text-align: center;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+  line-height: 1.5;
+}

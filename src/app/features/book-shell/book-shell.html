@@ -1,0 +1,53 @@
+<canvas id="flower-canvas"></canvas>
+
+<div class="scene">
+  <div class="page-label">{{ pageLabel }}</div>
+
+  <div class="book-shell" #bookShell id="bookShell">
+    <div class="spine-line"></div>
+
+    <div class="book-page" id="p0" [class.current]="currentPage === 0" [class.behind]="currentPage === 1">
+      <app-page-cover></app-page-cover>
+    </div>
+
+    <div class="book-page" id="p1" [class.current]="currentPage === 1" [class.behind]="currentPage === 2">
+      <app-page-letter></app-page-letter>
+    </div>
+
+    <div class="book-page" id="p2" [class.current]="currentPage === 2" [class.behind]="currentPage === 3">
+      <app-page-memories></app-page-memories>
+    </div>
+
+    <div class="book-page" id="p3" [class.current]="currentPage === 3" [class.behind]="currentPage === 4">
+      <app-page-things-i-love></app-page-things-i-love>
+    </div>
+
+    <div class="book-page" id="p4" [class.current]="currentPage === 4" [class.behind]="currentPage === 5">
+      <app-page-closing></app-page-closing>
+    </div>
+
+    <div class="book-page" id="p5" [class.current]="currentPage === 5">
+      <app-page-cake></app-page-cake>
+    </div>
+
+    <div class="flip-card" #flipCard>
+      <div class="flip-face front-face" #flipFront>
+        <div class="flip-shade" style="background:linear-gradient(to right,transparent 50%,rgba(0,0,0,0.2) 100%);opacity:0;"></div>
+      </div>
+      <div class="flip-face back-face" #flipBack>
+        <div class="flip-shade" style="background:linear-gradient(to left,transparent 50%,rgba(0,0,0,0.15) 100%);opacity:0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" [disabled]="currentPage === 0" (click)="goPrev()">← prev</button>
+    <div class="page-dots">
+      <div *ngFor="let page of getPages()"
+           class="pdot"
+           [class.on]="currentPage === page"
+           (click)="goToPage(page)"></div>
+    </div>
+    <button class="nav-btn" [disabled]="currentPage === totalPages - 1" (click)="goNext()">next →</button>
+  </div>
+</div>

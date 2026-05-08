@@ -1,0 +1,52 @@
+@use 'app/shared/styles/variables' as *;
+@use 'app/shared/styles/theme';
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+@keyframes petalFloat {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.2); opacity: 0; }
+}
+
+.petal-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  animation: petalFloat var(--dur) ease-out forwards;
+  transform-origin: center;
+}
+
+body {
+  margin: 0;
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════
+   FLOWER BURST ANIMATION
+   ══════════════════════════════════════ */
+@keyframes petalFloat {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.2); opacity: 0; }
+}
+
+.petal-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  animation: petalFloat var(--dur) ease-out forwards;
+  transform-origin: center;
+}

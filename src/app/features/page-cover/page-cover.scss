@@ -1,0 +1,96 @@
+@use '../../shared/styles/variables';
+@use '../../shared/styles/mixins';
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #fdf5f0 0%, #fff0f5 55%, #fdf0e8 100%);
+  border-radius: 3px 18px 18px 3px;
+  overflow: hidden;
+  display: block;
+}
+
+.accent-block {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  background: linear-gradient(160deg, #efccd8 0%, #e8a0b4 40%, #c87090 100%);
+  border-radius: 0 18px 18px 0;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+}
+
+.display.big {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.cover-right {
+  position: relative;
+  z-index: 7;  
+}
+
+@media (max-width: 580px) {
+  .display.big {
+    font-size: 36px !important;
+  }
+
+  .cover-flex {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0 !important;
+  }
+
+  .cover-flex > div:first-child {
+    padding-top: 0 !important;
+    width: 100% !important;
+  }
+
+  .accent-block {
+    width: 100% !important;
+    height: 180px !important;
+    top: auto !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    border-radius: 0 0 18px 18px !important;
+  }
+ .cover-flex > div:first-child > div:last-child {
+  justify-content: center !important;
+}
+  .cover-right {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+    margin-top: 12px !important;
+    position: relative !important;
+    z-index: 10 !important;
+    padding-bottom: 24px !important;
+  }
+
+  .circle-photo.main {
+    width: 110px !important;
+    height: 110px !important;
+  }
+
+   .cover-right .script,
+  .cover-right > div:last-child {
+    display: none !important;
+  }
+}

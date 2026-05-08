@@ -1,0 +1,104 @@
+@use '../../shared/styles/variables';
+@use '../../shared/styles/variables' as *;
+
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #1a0a0e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: default;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+
+  &.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.intro-msg {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #f5d0dc;
+  text-align: center;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introMsgIn 1s ease 0.5s forwards;
+  text-shadow: 0 0 30px rgba(232, 160, 180, 0.6);
+  pointer-events: none;
+}
+
+.intro-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-top: 12px;
+  opacity: 0;
+  animation: introMsgIn 1s ease 1s forwards;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.open-btn {
+  margin-top: 36px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  padding: 11px 40px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(232, 160, 180, 0.5);
+  background: rgba(120, 30, 60, 0.7);
+  color: #f5d0dc;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  opacity: 0;
+  animation: introMsgIn 1s ease 1.6s forwards;
+  transition: all 0.2s;
+  box-shadow: 0 2px 20px rgba(200, 80, 100, 0.3);
+
+  &:hover {
+    background: rgba(180, 40, 80, 0.85);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200, 80, 100, 0.5);
+  }
+}
+
+.intro-flower {
+  position: absolute;
+  pointer-events: none;
+  animation: introFlowerFloat linear infinite;
+  opacity: 0;
+}
+
+@keyframes introFlowerFloat {
+  0% {
+    transform: translateY(110vh) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes introMsgIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

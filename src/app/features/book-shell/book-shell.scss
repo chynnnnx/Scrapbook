@@ -1,0 +1,239 @@
+@use '../../shared/styles/variables';
+@use '../../shared/styles/mixins';
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+#flower-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.scene {
+  width: 100%;
+  max-width: 660px;
+  margin: 40px auto 0;
+}
+
+.page-label {
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.book-shell {
+  width: 100%;
+  position: relative;
+  border-radius: 3px 18px 18px 3px;
+  box-shadow:
+    -5px 0 0 #7a1a30,
+    -10px 0 0 #5a0a20,
+    -14px 0 0 #3a0010,
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 4px 20px rgba(200, 80, 100, 0.15);
+  background: var(--bg-page);
+  min-height: 560px;
+  perspective: 1400px;
+  perspective-origin: center center;
+}
+
+.spine-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, #7a1a30 0, #7a1a30 8px, #5a0a20 8px, #5a0a20 16px);
+  z-index: 30;
+  pointer-events: none;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Ornamental corner accents */
+.book-shell::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 60px;
+  height: 60px;
+  border-top: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+  border-radius: 0 10px 0 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Corner curl */
+.book-shell::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(225deg, var(--bg-outer) 45%, transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 0 0 18px 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.book-shell:hover::after {
+  opacity: 0.6;
+}
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-page);
+  overflow: hidden;
+  border-radius: 3px 18px 18px 3px;
+  visibility: hidden;
+  z-index: 1;
+
+  &.current {
+    visibility: visible;
+    z-index: 5;
+  }
+
+  &.behind {
+    visibility: visible;
+    z-index: 4;
+  }
+}
+
+.flip-card {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  display: none;
+  pointer-events: none;
+  border-radius: 3px 18px 18px 3px;
+
+  &.active {
+    display: block;
+  }
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 18px 18px 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  &.back-face {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 3px 18px 18px 3px;
+  z-index: 2;
+  transition: opacity 0.1s;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 4px;
+  width: 100%;
+  max-width: 660px;
+}
+
+.nav-btn {
+  font-family: 'Dancing Script', cursive;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 9px 30px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(232, 160, 180, 0.5);
+  background: rgba(26, 10, 14, 0.9);
+  color: #f5d0dc;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+  &:hover:not(:disabled) {
+    background: rgba(120, 30, 60, 0.9);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(200, 80, 100, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.page-dots {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.pdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d0020;
+  border: 1.5px solid rgba(232, 160, 180, 0.6);
+  cursor: pointer;
+  transition: all 0.25s;
+
+  &.on {
+    background: var(--rose);
+    transform: scale(1.35);
+    box-shadow: 0 0 8px rgba(232, 160, 180, 0.5);
+  }
+
+  &:hover:not(.on) {
+    background: #880e4f;
+  }
+}
+
+@media (max-width: 580px) {
+  .scene,
+  .nav-row {
+    max-width: 100%;
+  }
+
+  .book-shell {
+    min-height: 500px;
+    border-radius: 2px 12px 12px 2px;
+  }
+
+  .nav-btn {
+    padding: 7px 20px;
+    font-size: 15px;
+  }
+}

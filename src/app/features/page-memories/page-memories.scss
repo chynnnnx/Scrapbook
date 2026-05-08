@@ -1,0 +1,44 @@
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.page-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wash {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 60% 40% 50% 60%;
+  filter: blur(30px);
+  background: rgba(197, 168, 207, 0.1);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 580px) {
+  .photo-grid {
+    height: 190px !important;
+  }
+
+  .page-content {
+    overflow-y: auto !important;
+  }
+
+  /* Push the cards below the photo grid properly */
+  .photo-grid + div {
+    margin-top: 140px !important;
+  }
+}

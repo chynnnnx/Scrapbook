@@ -1,0 +1,322 @@
+@use 'shared/styles/variables' as *;
+@use 'shared/styles/mixins' as *;
+
+ 
+#flower-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+ #intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #1A0A0E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: default;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+
+  &.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.intro-msg {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #F5D0DC;
+  text-align: center;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introMsgIn 1s ease 0.5s forwards;
+  text-shadow: 0 0 30px rgba(232, 160, 180, 0.6);
+  pointer-events: none;
+}
+
+.intro-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-top: 12px;
+  opacity: 0;
+  animation: introMsgIn 1s ease 1s forwards;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.open-btn {
+  margin-top: 36px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  padding: 11px 40px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(232, 160, 180, 0.5);
+  background: rgba(120, 30, 60, 0.7);
+  color: #F5D0DC;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  opacity: 0;
+  animation: introMsgIn 1s ease 1.6s forwards;
+  transition: all 0.2s;
+  box-shadow: 0 2px 20px rgba(200, 80, 100, 0.3);
+
+  &:hover {
+    background: rgba(180, 40, 80, 0.85);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200, 80, 100, 0.5);
+  }
+}
+
+.intro-flower {
+  position: absolute;
+  pointer-events: none;
+  animation: introFlowerFloat linear infinite;
+  opacity: 0;
+}
+
+@keyframes introFlowerFloat {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  8%   { opacity: 0.9; }
+  92%  { opacity: 0.9; }
+  100% { transform: translateY(-20vh) rotate(var(--spin)); opacity: 0; }
+}
+
+@keyframes introMsgIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Scene
+.scene {
+  width: 100%;
+  max-width: 660px;
+}
+
+.page-label {
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+
+
+// Spine line
+.spine-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, #7A1A30 0, #7A1A30 8px, #5A0A20 8px, #5A0A20 16px);
+  z-index: 30;
+  pointer-events: none;
+  border-radius: 3px 0 0 3px;
+}
+
+ .book-shell::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 60px;
+  height: 60px;
+  border-top: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+  border-radius: 0 10px 0 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.book-shell::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(225deg, var(--bg-outer) 45%, transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 0 0 18px 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.book-shell:hover::after {
+  opacity: 0.6;
+}
+
+ .book-page {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-page);
+  overflow: hidden;
+  border-radius: 3px 18px 18px 3px;
+  visibility: hidden;
+  z-index: 1;
+
+  &.current {
+    visibility: visible;
+    z-index: 5;
+  }
+
+  &.behind {
+    visibility: visible;
+    z-index: 4;
+  }
+}
+
+ .flip-card {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  display: none;
+  pointer-events: none;
+  border-radius: 3px 18px 18px 3px;
+
+  &.active {
+    display: block;
+  }
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 18px 18px 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  &.back-face {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 3px 18px 18px 3px;
+  z-index: 2;
+  transition: opacity 0.1s;
+}
+
+// Navigation
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 4px;
+  width: 100%;
+  max-width: 660px;
+}
+
+.nav-btn {
+  font-family: 'Dancing Script', cursive;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 9px 30px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(232, 160, 180, 0.5);
+  background: rgba(26, 10, 14, 0.9);
+  color: #F5D0DC;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+
+  &:hover:not(:disabled) {
+    background: rgba(120, 30, 60, 0.9);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(200, 80, 100, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.page-dots {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.pdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d0020;
+  border: 1.5px solid rgba(232, 160, 180, 0.6);
+  cursor: pointer;
+  transition: all 0.25s;
+
+  &.on {
+    background: var(--rose);
+    transform: scale(1.35);
+    box-shadow: 0 0 8px rgba(232, 160, 180, 0.5);
+  }
+
+  &:hover:not(.on) {
+    background: #880E4F;
+  }
+}
+
+// Responsive
+@media (max-width: 580px) {
+  body {
+    padding: 14px 8px 40px;
+  }
+
+  .scene,
+  .nav-row {
+    max-width: 100%;
+  }
+
+  .book-shell {
+    min-height: 500px;
+    border-radius: 2px 12px 12px 2px;
+  }
+
+  .nav-btn {
+    padding: 7px 20px;
+    font-size: 15px;
+  }
+
+  .display.big {
+    font-size: 38px !important;
+  }
+
+  #p4 .paper-inner {
+    margin: 10px;
+    padding: 16px 12px;
+  }
+}

@@ -1,0 +1,5 @@
+<div class="circle-photo" [style.width]="size" [style.height]="size">
+  <div class="circle-photo-label" *ngIf="!imageUrl">{{ label }}</div>
+  <img *ngIf="imageUrl" [src]="imageUrl" alt="Uploaded photo">
+  <input type="file" accept="image/*" (change)="onFileSelected($event)">
+</div>
