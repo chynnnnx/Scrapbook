@@ -247,7 +247,33 @@ app-book-shell {
 }
 
 @media (max-width: 580px) {
+  app-book-shell {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 20px; 
+  }
+
+  .scene,
+  .nav-row {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
   .scene {
-    margin: 0 auto; // remove top margin so flex centering handles vertical positioning
+    margin-top: 16px;
+  }
+
+  .book-shell {
+    min-height: 460px;  
+    border-radius: 2px 12px 12px 2px;
+  }
+
+  .nav-btn {
+    padding: 7px 16px;
+    font-size: 14px;
   }
 }
