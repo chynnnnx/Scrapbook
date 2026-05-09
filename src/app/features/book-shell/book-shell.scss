@@ -6,6 +6,7 @@
 :host {
   display: block;
   width: 100%;
+  box-sizing: border-box;
 }
 
 #flower-canvas {
@@ -19,6 +20,7 @@
   width: 100%;
   max-width: 660px;
   margin: 40px auto 0;
+  box-sizing: border-box;
 }
 
 .page-label {
@@ -59,7 +61,6 @@
   border-radius: 3px 0 0 3px;
 }
 
-/* Ornamental corner accents */
 .book-shell::before {
   content: '';
   position: absolute;
@@ -75,7 +76,6 @@
   opacity: 0.5;
 }
 
-/* Corner curl */
 .book-shell::after {
   content: '';
   position: absolute;
@@ -156,10 +156,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 20px;
+  margin: 20px auto 0;
   padding: 0 4px;
   width: 100%;
   max-width: 660px;
+  box-sizing: border-box;
 }
 
 .nav-btn {
@@ -221,19 +222,32 @@
   }
 }
 
+app-book-shell {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scene {
+  width: 100%;
+  max-width: 660px;
+  margin: 40px auto 0;
+  box-sizing: border-box;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto 0;
+  padding: 0 4px;
+  width: 100%;
+  max-width: 660px;
+  box-sizing: border-box;
+}
+
 @media (max-width: 580px) {
-  .scene,
-  .nav-row {
-    max-width: 100%;
-  }
-
-  .book-shell {
-    min-height: 500px;
-    border-radius: 2px 12px 12px 2px;
-  }
-
-  .nav-btn {
-    padding: 7px 20px;
-    font-size: 15px;
+  .scene {
+    margin: 0 auto; // remove top margin so flex centering handles vertical positioning
   }
 }

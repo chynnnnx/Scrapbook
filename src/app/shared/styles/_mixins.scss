@@ -73,8 +73,7 @@
   pointer-events: none;
 }
 
-// Grain effect
-.grain {
+ .grain {
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
@@ -83,7 +82,7 @@
   z-index: 5;
 }
 
-// Watercolor wash
+ 
 .wash {
   position: absolute;
   pointer-events: none;
@@ -91,8 +90,7 @@
   filter: blur(30px);
 }
 
-// Paper tape
-.tape {
+ .tape {
   position: absolute;
   height: 20px;
   background: rgba(240, 210, 220, 0.55);
@@ -106,8 +104,7 @@
 .tape-gold  { background: rgba(230, 200, 140, 0.55); }
 .tape-sage  { background: rgba(160, 200, 165, 0.5); }
 
-// Typography
-.display {
+ .display {
   font-family: 'Cormorant Garamond', serif;
   color: var(--ink);
   line-height: 1.1;

@@ -6,7 +6,10 @@ import { CommonModule } from '@angular/common';
   standalone: false,
   templateUrl: './book-shell.html',
   styleUrls: ['./book-shell.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    'style': 'display: block; width: 100%; box-sizing: border-box;'
+  }
 })
 export class BookShellComponent implements OnInit, OnDestroy {
   @ViewChild('bookShell') bookShell!: ElementRef;

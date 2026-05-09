@@ -1,8 +1,25 @@
 @use 'shared/styles/variables' as *;
 @use 'shared/styles/mixins' as *;
 
- 
-#flower-canvas {
+ app-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+app-book-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+ #flower-canvas {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -87,6 +104,7 @@
   opacity: 0;
 }
 
+// ─── Animations ────────────────────────────────────────────
 @keyframes introFlowerFloat {
   0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
   8%   { opacity: 0.9; }
@@ -98,7 +116,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-// Scene
+// ─── Scene ─────────────────────────────────────────────────
 .scene {
   width: 100%;
   max-width: 660px;
@@ -114,9 +132,7 @@
   opacity: 0.85;
 }
 
-
-
-// Spine line
+// ─── Spine line ────────────────────────────────────────────
 .spine-line {
   position: absolute;
   left: 0;
@@ -129,7 +145,8 @@
   border-radius: 3px 0 0 3px;
 }
 
- .book-shell::before {
+// ─── Book shell ────────────────────────────────────────────
+.book-shell::before {
   content: '';
   position: absolute;
   top: 12px;
@@ -163,7 +180,8 @@
   opacity: 0.6;
 }
 
- .book-page {
+// ─── Book pages ────────────────────────────────────────────
+.book-page {
   position: absolute;
   inset: 0;
   background: var(--bg-page);
@@ -183,7 +201,8 @@
   }
 }
 
- .flip-card {
+// ─── Flip card ─────────────────────────────────────────────
+.flip-card {
   position: absolute;
   inset: 0;
   z-index: 20;
@@ -220,7 +239,7 @@
   transition: opacity 0.1s;
 }
 
-// Navigation
+// ─── Navigation ────────────────────────────────────────────
 .nav-row {
   display: flex;
   justify-content: space-between;
@@ -243,7 +262,7 @@
   cursor: pointer;
   letter-spacing: 0.5px;
   transition: all 0.2s;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 
   &:hover:not(:disabled) {
     background: rgba(120, 30, 60, 0.9);
@@ -290,15 +309,22 @@
   }
 }
 
-// Responsive
+// ─── Responsive ────────────────────────────────────────────
 @media (max-width: 580px) {
   body {
-    padding: 14px 8px 40px;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
   }
 
   .scene,
   .nav-row {
     max-width: 100%;
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .book-shell {
